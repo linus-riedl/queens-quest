@@ -5,9 +5,7 @@
 
 ## 🎬 Demo Video
 
-**TODO**
-To be added.
-[Watch the Project Demonstration](YOUR_VIDEO_LINK)
+[Watch the Project Demonstration](https://drive.google.com/file/d/1UFbmKBaG6AImL0Y3BZE0l20jwcTc6_B5/view?usp=sharing)
 
 ## Project Description
 
