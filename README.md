@@ -19,14 +19,14 @@ Queen's Quest is a Python application built with Gradio that helps students and 
 
 *Figure 1: Title screen with the first three levels unlocked.*
 
-<img width="617" height="265" alt="interface" src="title-screen.png" />
+<img width="827" height="279" alt="interface" src="title-screen.png" />
 
 
 *Figure 2: Working through the 6x6 board.*
-<img width="718" height="482" alt="result" src="gameplay.png" />
+<img width="822" height="482" alt="result" src="gameplay.png" />
 
 *Figure 3: Solved 7x7 board.*
-<img width="718" height="482" alt="result" src="solved.png" />
+<img width="823" height="497" alt="result" src="solved.png" />
 
 ## Features
 
@@ -76,14 +76,16 @@ A final bug that was caught, this time through negative testing, was that the so
 
 In conclusion, this project was a great way to learn about common testing techniques like white and black box testing, tracing, and negative testing. If I were to redo this project, I would have considered adding unit tests as new features were developed to catch bugs as soon as they developed.
 
-### Example Test Cases
+### Test Case Overview
 
 | Test Case | Expected Result | Initial Result | Final Status |
 |---|---|---|---|
-| Upload a valid image | Image appears | Successful | Pass |
-| Adjust maximum brightness | Valid edited image | Successful | Pass |
-| Edit without uploading an image | Warning message | Application crashed | Fixed |
-| Reset after editing | Original image restored | Successful | Pass |
+| Press 'Home' while solution is being shown | Solution stops playing | Solution kept playing when new level was started | Fixed |
+| Place queen past edge of board | Move not allowed, lose life | Successful | Pass |
+| Backtrack at end of row | Move to previous row, columns before are marked unsafe | Column to the left not marked unsafe | Fixed |
+| 'Ghost' queen appearance | Semitransparent with transparent background | Semitransparent with white and grey background | Fixed |
+| Place queen in unsafe location | Life lost, user warned, targeted square shown | Successful | Pass |
+| Mark safe location as unsafe | Life lost, user warned | Successful | Pass |
 
 ## Opportunities
 
@@ -109,3 +111,7 @@ Finding and fixing unexpected bugs like missing unsafe markers and backgrounds n
 
 CISC-121 | Queen's University
 First year student studying Biology and Computing.
+
+## Acknowledgements
+
+Claude AI was used to assist with the CSS in `app.py`.

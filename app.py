@@ -128,47 +128,65 @@ def show_solution(game):
         time.sleep(0.5)
     yield render_board(replay), "Solution found!" # update message and stop when solkution has been found
 
-
+THEME = gr.themes.Base(
+    primary_hue="amber", neutral_hue="stone",
+    font=[gr.themes.GoogleFont("Cormorant Garamond"), "Georgia", "serif"],
+)
+CSS = """
+.gradio-container {background: #2b211a !important; color: #f0d9b5 !important;}
+.gradio-container, .gradio-container * {font-family: 'Cormorant Garamond', Georgia, serif;}
+.block, .gr-group, .form {background: #3a2d23 !important; border-color: #5a4636 !important;}
+h1, h2, h3, p, label, span {color: #f0d9b5 !important;}
+#title h1 {font-size: 3.2rem; letter-spacing: 2px; margin-bottom: 0;}
+#title h3 {font-style: italic; font-weight: 400; opacity: .8;}
+button {font-size: 1.15rem !important; font-weight: 600 !important; border-radius: 4px !important;}
+button.primary {background: #c9a227 !important; color: #2b211a !important; border: none !important;}
+button.secondary {background: #b58863 !important; color: #2b211a !important; border: none !important;}
+button:hover:not(:disabled) {filter: brightness(1.12);}
+button:disabled {opacity: .35 !important;}
+#board {border: 10px solid #5a3d2b; border-radius: 4px; box-shadow: 0 8px 24px #0009;}
+#status p {text-align: center; font-size: 1.3rem; font-style: italic;}
+"""
 
 # GUI with gradio
-with gr.Blocks() as app:
+with gr.Blocks(theme=THEME, css=CSS) as app:
     game_state = gr.State()
     size_state = gr.State(4) # start with board size of 4
     unlocked_state = gr.State(4) # track largest unlocked board size
 
     # display a title and subtitle
-    gr.HTML("<h1 style='text-align: center;'>Queen's Quest</h1>")
-    gr.HTML("<h3 style='text-align: center;'>Learn backtracking through the famous N-queens problem!</h3>")
+    gr.HTML("<h1 style='text-align: center;'>♛ Queen's Quest ♛</h1>", elem_id="title")
+    gr.HTML("<h3 style='text-align: center;'>Learn backtracking through the famous N-queens problem</h3>", elem_id="title")
 
     # ---------- title screen ----------
     with gr.Column(visible=True) as title_screen:
         with gr.Group():
-            gr.Markdown("**Select Board Dimensions:**")
+            gr.Markdown("### ♞ Choose your board")
             with gr.Row():
                 size_buttons = []
                 for n in BOARD_SIZES:
-                    btn = gr.Button(str(n), interactive=(n == 4))
+                    btn = gr.Button(f"{n}×{n}", interactive=(n == 4))
                     size_buttons.append(btn)
-            chosen_text = gr.Markdown("Selected: 4")
+            chosen_text = gr.Markdown("Selected: 4×4")
             difficulty = gr.Radio(
-                ["easy", "medium", "hard"], value="medium", label="Select Difficulty:"
+                ["easy", "medium", "hard"], value="medium", label="♟ Difficulty"
             )
-        play_btn = gr.Button("Play", variant="primary")
+        play_btn = gr.Button("♔ Play", variant="primary")
 
     # ---------- game screen ----------
     with gr.Column(visible=False) as game_screen:
         with gr.Row():
-            with gr.Column(scale=1):
+            with gr.Column(scale=1, min_width=150):
                 lives_text = gr.HTML("<h2 style='text-align: right;'>Lives: ❤️❤️❤️</h2>")
-            with gr.Column(scale=3):
-                board = gr.Image(label="Board", interactive=False)
-                status = gr.Markdown("")
-            with gr.Column(scale=1):
-                place_btn = gr.Button("Place queen")
-                mark_btn = gr.Button("Mark unsafe")
-                backtrack_btn = gr.Button("Backtrack")
-                home_btn = gr.Button("Home")
-                solution_btn = gr.Button("Show solution")
+            with gr.Column(scale=3, min_width=300):
+                board = gr.Image(show_label=False, interactive=False, elem_id="board")
+                status = gr.Markdown("", elem_id="status")
+            with gr.Column(scale=1, min_width=150):
+                place_btn = gr.Button("♛ Place queen", variant="primary")
+                mark_btn = gr.Button("⚔ Mark unsafe")
+                backtrack_btn = gr.Button("↩ Backtrack")
+                home_btn = gr.Button("♖ Home")
+                solution_btn = gr.Button("♝ Show solution")
 
     # ---------- events ----------
     for n, btn in zip(BOARD_SIZES, size_buttons):
